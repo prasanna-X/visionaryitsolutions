@@ -28,15 +28,15 @@ const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: "fallback-2",
-    slug: "thenepalmade",
-    title: "TheNepalMade",
+    slug: "thenepalmarket",
+    title: "TheNepalMarket",
     category: "Ecommerce",
     tagline: null,
     description:
       "A homegrown ecommerce marketplace spotlighting Nepali-made products, built to help local makers and brands sell online with secure checkout and order tracking.",
     logo: null,
     icon: "shopping-bag",
-    website_url: "https://thenepalmade.com",
+    website_url: "https://thenepalmarket.com",
     status: "published",
     featured: false,
     display_order: 2,
