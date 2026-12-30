@@ -1,11 +1,17 @@
 import { Phone, MapPin } from "lucide-react";
 import { CloverMark, CircuitField } from "@/components/home/Marks";
 import { C, display, mono } from "@/components/tokens";
+import FacebookIcon from "@/components/home/FacebookIcon";
+import { getCompanyDetails } from "@/lib/services/companyService";
+import { VITS_FACEBOOK_URL } from "@/lib/content/socialLinks";
 import ContactForm from "./ContactForm";
 
 export const metadata = { title: "Contact — Visionary IT Solutions" };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const company = await getCompanyDetails().catch(() => null);
+  const facebookUrl = company?.facebook_url || VITS_FACEBOOK_URL;
+
   return (
     <section id="contact" className="relative overflow-hidden" style={{ background: C.paper, color: C.paperInk }}>
       <div className="max-w-6xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden md:my-10 md:shadow-2xl">
@@ -42,6 +48,12 @@ export default function ContactPage() {
                   Bagmati Province, Nepal
                 </span>
               </div>
+              <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 focus-ring">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center flex-none" style={{ background: C.accentDeep }}>
+                  <FacebookIcon size={16} color={C.accentSoft} />
+                </span>
+                <span style={{ color: C.inkDim, fontSize: 15 }}>Follow us on Facebook</span>
+              </a>
             </div>
           </div>
         </div>

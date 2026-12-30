@@ -1,6 +1,7 @@
 import { getCompanyDetails } from "@/lib/services/companyService";
 import { getAllServices } from "@/lib/services/serviceService";
 import { getAllProducts } from "@/lib/services/productService";
+import { VITS_FACEBOOK_URL } from "@/lib/content/socialLinks";
 import type { ChatMessage } from "@/types/chat";
 
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
@@ -57,6 +58,7 @@ async function buildSystemPrompt(): Promise<string> {
     const contactBits: string[] = [];
     if (company?.email) contactBits.push(`email ${company.email}`);
     if (company?.phone) contactBits.push(`phone ${company.phone}`);
+    contactBits.push(`Facebook ${company?.facebook_url || VITS_FACEBOOK_URL}`);
     if (contactBits.length) {
         lines.push(
             "",

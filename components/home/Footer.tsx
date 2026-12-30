@@ -4,6 +4,8 @@ import { C, display, mono } from "@/components/tokens";
 import { getCompanyDetails } from "@/lib/services/companyService"; // adjust to your actual path
 import { getAllServices } from "@/lib/services/serviceService";
 import { SERVICE_SLUGS, getServiceDetailContent } from "@/lib/content/serviceDetails";
+import { VITS_FACEBOOK_URL } from "@/lib/content/socialLinks";
+import FacebookIcon from "@/components/home/FacebookIcon";
 import { MapPin, Phone, MessageSquare } from "lucide-react";
 
 const SHORTCUT_LINKS = [
@@ -39,6 +41,7 @@ export default async function Footer() {
   const phone = company?.phone;
   const email = company?.email;
   const short_desc = company?.short_desc;
+  const facebook_url = company?.facebook_url || VITS_FACEBOOK_URL;
 
   const address = [
     company?.address_line1,
@@ -76,6 +79,16 @@ export default async function Footer() {
                 {short_desc}
               </p>
             )}
+            <a
+              href={facebook_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Vivaan IT Solutions on Facebook"
+              className="w-10 h-10 rounded-full flex items-center justify-center focus-ring"
+              style={{ background: C.accentDeep }}
+            >
+              <FacebookIcon size={16} color={C.accentSoft} />
+            </a>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-10">

@@ -88,9 +88,9 @@ export const FAQ_DATA: FaqEntry[] = [
     {
         id: "contact",
         question: "How can I contact you?",
-        keywords: ["contact", "reach you", "email", "phone", "whatsapp", "get in touch"],
+        keywords: ["contact", "reach you", "email", "phone", "whatsapp", "facebook", "get in touch"],
         answer:
-            "You can reach our team through the Contact page or the WhatsApp button on the site, and we'll get back to you as soon as possible.",
+            "You can reach our team through the Contact page, the WhatsApp button on the site, or our Facebook page (linked in the footer), and we'll get back to you as soon as possible.",
     },
     {
         id: "location",
